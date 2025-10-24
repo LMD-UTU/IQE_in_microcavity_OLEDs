@@ -1,0 +1,1469 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     66088,       1461]
+NotebookOptionsPosition[     65644,       1442]
+NotebookOutlinePosition[     66022,       1458]
+CellTagsIndexPosition[     65979,       1455]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+  "filepath", ":=", "\"\<C:\\\\examplefilepath\\\\Fig5_scan.xlsx\>\""}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"data", "=", 
+   RowBox[{
+    RowBox[{"Import", "[", "filepath", "]"}], "[", 
+    RowBox[{"[", "1", "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"toNum", "[", "x_", "]"}], ":=", 
+   RowBox[{"Which", "[", 
+    RowBox[{
+     RowBox[{"NumberQ", "[", "x", "]"}], ",", "x", ",", 
+     RowBox[{
+      RowBox[{"StringQ", "[", "x", "]"}], "&&", 
+      RowBox[{"StringMatchQ", "[", 
+       RowBox[{"x", ",", "NumberString"}], "]"}]}], ",", 
+     RowBox[{"ToExpression", "[", "x", "]"}], ",", 
+     RowBox[{
+      RowBox[{"StringQ", "[", "x", "]"}], "&&", 
+      RowBox[{"StringMatchQ", "[", 
+       RowBox[{"x", ",", 
+        RowBox[{"DigitCharacter", "~~", "\"\</\>\"", "~~", 
+         RowBox[{"DigitCharacter", ".."}]}]}], "]"}]}], ",", 
+     RowBox[{"ToExpression", "[", "x", "]"}], ",", "True", ",", "x"}], 
+    "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"dataNumeric", "=", 
+   RowBox[{"Map", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"toNum", "/@", "#"}], "&"}], ",", "data"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"dataScaled", "=", 
+    RowBox[{"dataNumeric", "/.", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"x_", ",", "y_", ",", "z_"}], "}"}], "\[RuleDelayed]", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{"N", "[", 
+         RowBox[{"y", "*", 
+          RowBox[{"10", "^", "9"}]}], "]"}], ",", "z"}], "}"}]}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"dataScaled", "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"col0", "=", 
+   RowBox[{"List", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"List", "[", 
+      RowBox[{"1", ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"103", ",", "255"}], "]"}], ",", "0", ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"31", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"22", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"8", ",", "15"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"3", ",", "85"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"7", ",", "51"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"21", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"167", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"19", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"8", ",", "51"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"20", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"63", ",", "85"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"44", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"52", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"19", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"41", ",", "51"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"74", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"67", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"18", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"44", ",", "51"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"104", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"28", ",", "85"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"17", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"232", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"133", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"7", ",", "17"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"16", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"244", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"163", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"128", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"15", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"50", ",", "51"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"62", ",", "85"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"52", ",", "85"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"14", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"254", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"211", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"188", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"13", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"254", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"227", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"212", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"12", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"251", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"16", ",", "17"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"232", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"11", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"82", ",", "85"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"247", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"83", ",", "85"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"10", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"77", ",", "85"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"241", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"49", ",", "51"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"9", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"43", ",", "51"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"233", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"242", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"8", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"193", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"223", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"14", ",", "15"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"7", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"167", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"208", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"229", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"6", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"46", ",", "85"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"193", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"13", ",", "15"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"5", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"104", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"172", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"209", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"4", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"5", ",", "17"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"3", ",", "5"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"199", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"3", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"56", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"134", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"63", ",", "85"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"2", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"14", ",", "85"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"23", ",", "51"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"12", ",", "17"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{
+       RowBox[{"Rational", "[", 
+        RowBox[{"1", ",", "23"}], "]"}], ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"29", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"97", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"11", ",", "17"}], "]"}]}], "]"}], "]"}]}], "]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"List", "[", 
+      RowBox[{"0", ",", 
+       RowBox[{"RGBColor", "[", 
+        RowBox[{"List", "[", 
+         RowBox[{
+          RowBox[{"Rational", "[", 
+           RowBox[{"6", ",", "85"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"74", ",", "255"}], "]"}], ",", 
+          RowBox[{"Rational", "[", 
+           RowBox[{"134", ",", "255"}], "]"}]}], "]"}], "]"}]}], "]"}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"col", "=", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"Blend", "[", 
+      RowBox[{"col0", ",", "#"}], "]"}], "&"}], ")"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"ListDensityPlot", "[", 
+  RowBox[{"dataScaled", ",", 
+   RowBox[{"PlotRange", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"5", ",", "50"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"100", ",", "150"}], "}"}], ",", "All"}], "}"}]}], ",", 
+   RowBox[{"PlotLegends", "\[Rule]", 
+    RowBox[{"BarLegend", "[", 
+     RowBox[{"Automatic", ",", 
+      RowBox[{"LabelStyle", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"Black", ",", "18"}], "}"}]}], ",", 
+      RowBox[{"LegendLabel", "\[Rule]", 
+       RowBox[{"Style", "[", 
+        RowBox[{"\"\<IQE (%)\>\"", ",", 
+         RowBox[{"FontSlant", "\[Rule]", "Plain"}]}], "]"}]}]}], "]"}]}], ",", 
+   RowBox[{"ColorFunction", "\[Rule]", "col"}], ",", 
+   RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+   RowBox[{"FrameLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Row", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<N\>\"", ",", 
+           RowBox[{"FontSlant", "\[Rule]", "Italic"}]}], "]"}], ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+          "\"\< (\[Times]\!\(\*SuperscriptBox[\(10\), \(4\)]\))\>\"", ",", 
+           RowBox[{"FontSlant", "\[Rule]", "Plain"}]}], "]"}]}], "}"}], "]"}],
+       ",", 
+      RowBox[{"Row", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<\!\(\*SubscriptBox[\(L\), \(c\)]\)\>\"", ",", 
+           RowBox[{"FontSlant", "\[Rule]", "Italic"}]}], "]"}], ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\< (nm)\>\"", ",", 
+           RowBox[{"FontSlant", "\[Rule]", "Plain"}]}], "]"}]}], "}"}], 
+       "]"}]}], "}"}]}], ",", "\[IndentingNewLine]", 
+   RowBox[{"FrameTicks", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+         "100", ",", "110", ",", "120", ",", "130", ",", "140", ",", "150"}], 
+         "}"}], ",", "None"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"5", ",", "20", ",", "35", ",", "50"}], "}"}], ",", "None"}],
+        "}"}]}], "}"}]}], ",", 
+   RowBox[{"FrameStyle", "\[Rule]", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"Black", ",", "18"}], "]"}]}], ",", 
+   RowBox[{"InterpolationOrder", "\[Rule]", "5"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.9692027327516923`*^9, 3.969202739507265*^9}, {
+   3.969202783068759*^9, 3.969202855235218*^9}, {3.9692029108326387`*^9, 
+   3.9692029458431015`*^9}, 3.9692031116869655`*^9, {3.969203159407955*^9, 
+   3.969203197871656*^9}, {3.9692032345940933`*^9, 3.969203235529401*^9}, {
+   3.9692032819933786`*^9, 3.969203301936243*^9}, {3.969203435896243*^9, 
+   3.9692034362407274`*^9}, {3.969203508669962*^9, 3.9692035346743603`*^9}, {
+   3.9692036040672216`*^9, 3.969203663631279*^9}, {3.9692037472198796`*^9, 
+   3.969203789509096*^9}, {3.9692039064975805`*^9, 3.9692039242583313`*^9}, {
+   3.9692039577529244`*^9, 3.9692039652321434`*^9}, {3.969204035839238*^9, 
+   3.9692040417335773`*^9}, {3.96920409435985*^9, 3.9692040971777296`*^9}, {
+   3.9692042753797135`*^9, 3.9692042763526664`*^9}, {3.9692044175413837`*^9, 
+   3.969204435418803*^9}, {3.969204672522375*^9, 3.969204757113106*^9}, {
+   3.9692047885313034`*^9, 3.9692048141276636`*^9}, {3.969204884175721*^9, 
+   3.969205082325714*^9}, {3.96920515026*^9, 3.969205152248852*^9}, {
+   3.969205214621089*^9, 3.9692052326282096`*^9}, {3.9692053218890915`*^9, 
+   3.969205340996179*^9}, {3.9692056036151924`*^9, 3.969205636286224*^9}, {
+   3.9692058443830333`*^9, 3.9692058956386194`*^9}, {3.9692060015969114`*^9, 
+   3.969206016968071*^9}, {3.9692061078745537`*^9, 3.9692061209130735`*^9}, {
+   3.969206309652621*^9, 3.969206388801589*^9}, {3.969206453710474*^9, 
+   3.969206591438868*^9}, {3.9692066217141237`*^9, 3.9692066249186554`*^9}, {
+   3.9692067552057996`*^9, 3.969206778146318*^9}, 3.969207014601565*^9, {
+   3.969207051360856*^9, 3.9692071254431953`*^9}, {3.9702802473212123`*^9, 
+   3.970280282133281*^9}, {3.97028032139327*^9, 3.9702803348386097`*^9}}],
+
+Cell[BoxData[
+ InterpretationBox[
+  TagBox[
+   FrameBox[GridBox[{
+      {
+       ItemBox[
+        TagBox[
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"0.1`", ",", "100.`", ",", "97.0876`"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0.1`", ",", 
+             RowBox[{"1.`*^9", " ", "\<\"101/1000000000\"\>"}], ",", 
+             "97.1027`"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0.1`", ",", 
+             RowBox[{"1.`*^9", " ", "\<\"51/500000000\"\>"}], ",", 
+             "97.1173`"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0.1`", ",", 
+             RowBox[{"1.`*^9", " ", "\<\"103/1000000000\"\>"}], ",", 
+             "97.1315`"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0.1`", ",", 
+             RowBox[{"1.`*^9", " ", "\<\"13/125000000\"\>"}], ",", 
+             "97.1451`"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0.1`", ",", 
+             RowBox[{"1.`*^9", " ", "\<\"21/200000000\"\>"}], ",", 
+             "97.1583`"}], "}"}], ",", 
+           TemplateBox[{"1467"},
+            "OutputSizeLimit`Skeleton",
+            DisplayFunction->(FrameBox[
+              RowBox[{"\" \[CenterEllipsis]\"", #, "\"\[CenterEllipsis] \""}],
+               Background -> GrayLevel[0.75], 
+              BaseStyle -> {
+               "Deploy", FontColor -> GrayLevel[1], FontSize -> Smaller, 
+                ShowStringCharacters -> False}, BaselinePosition -> Baseline, 
+              ContentPadding -> False, FrameMargins -> {{1, 1}, {1, 2}}, 
+              FrameStyle -> None, RoundingRadius -> 7]& )], ",", 
+           RowBox[{"{", 
+            RowBox[{"5.`", ",", 
+             RowBox[{"1.`*^9", " ", "\<\"29/200000000\"\>"}], ",", 
+             "96.9533`"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"5.`", ",", 
+             RowBox[{"1.`*^9", " ", "\<\"73/500000000\"\>"}], ",", 
+             "96.9881`"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"5.`", ",", 
+             RowBox[{"1.`*^9", " ", "\<\"147/1000000000\"\>"}], ",", 
+             "97.0062`"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"5.`", ",", 
+             RowBox[{"1.`*^9", " ", "\<\"37/250000000\"\>"}], ",", 
+             "97.0205`"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"5.`", ",", 
+             RowBox[{"1.`*^9", " ", "\<\"149/1000000000\"\>"}], ",", 
+             "97.0353`"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"5.`", ",", "150.`", ",", "97.0421`"}], "}"}]}], "}"}],
+         Short[#, 5]& ],
+        BaseStyle->{Deployed -> False},
+        StripOnInput->False]},
+      {GridBox[{
+         {
+          TagBox[
+           TooltipBox[
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource[
+                "FEStrings", "sizeBriefExplanation"], StandardForm],
+               ImageSizeCache->{95., {4., 13.}}],
+              StripOnInput->False,
+              DynamicUpdating->True], "SuggestionsBarCategory",
+             StripOnInput->False],
+            StyleBox[
+             DynamicBox[
+              ToBoxes[
+               FEPrivate`FrontEndResource["FEStrings", "sizeExplanation"], 
+               StandardForm]], DynamicUpdating -> True, StripOnInput -> 
+             False]],
+           Annotation[#, 
+            Style[
+             Dynamic[
+              FEPrivate`FrontEndResource["FEStrings", "sizeExplanation"]], 
+             DynamicUpdating -> True], "Tooltip"]& ], 
+          ButtonBox[
+           PaneSelectorBox[{False->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowLess"], 
+                StandardForm],
+               ImageSizeCache->{74., {1., 13.}}],
+              StripOnInput->False,
+              DynamicUpdating->True], "SuggestionsBarControl",
+             StripOnInput->False], True->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowLess"], 
+                StandardForm]],
+              StripOnInput->False,
+              DynamicUpdating->True], "SuggestionsBarControlActive",
+             StripOnInput->False]}, Dynamic[
+             CurrentValue["MouseOver"]],
+            Alignment->Center,
+            FrameMargins->0,
+            ImageSize->{Automatic, 25}],
+           Appearance->None,
+           
+           ButtonFunction:>OutputSizeLimit`ButtonFunction[
+            OutputSizeLimit`Defer, 369, 29375393852619186737, 5/2],
+           Enabled->True,
+           Evaluator->Automatic,
+           Method->"Queued"], 
+          ButtonBox[
+           PaneSelectorBox[{False->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowMore"], 
+                StandardForm],
+               ImageSizeCache->{88., {1., 13.}}],
+              StripOnInput->False,
+              DynamicUpdating->True], "SuggestionsBarControl",
+             StripOnInput->False], True->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowMore"], 
+                StandardForm]],
+              StripOnInput->False,
+              DynamicUpdating->True], "SuggestionsBarControlActive",
+             StripOnInput->False]}, Dynamic[
+             CurrentValue["MouseOver"]],
+            Alignment->Center,
+            FrameMargins->0,
+            ImageSize->{Automatic, 25}],
+           Appearance->None,
+           
+           ButtonFunction:>OutputSizeLimit`ButtonFunction[
+            OutputSizeLimit`Defer, 369, 29375393852619186737, 5 2],
+           Enabled->True,
+           Evaluator->Automatic,
+           Method->"Queued"], 
+          ButtonBox[
+           PaneSelectorBox[{False->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowAll"], 
+                StandardForm],
+               ImageSizeCache->{65., {1., 13.}}],
+              StripOnInput->False,
+              DynamicUpdating->True], "SuggestionsBarControl",
+             StripOnInput->False], True->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeShowAll"], 
+                StandardForm]],
+              StripOnInput->False,
+              DynamicUpdating->True], "SuggestionsBarControlActive",
+             StripOnInput->False]}, Dynamic[
+             CurrentValue["MouseOver"]],
+            Alignment->Center,
+            FrameMargins->0,
+            ImageSize->{Automatic, 25}],
+           Appearance->None,
+           
+           ButtonFunction:>OutputSizeLimit`ButtonFunction[
+            OutputSizeLimit`Defer, 369, 29375393852619186737, Infinity],
+           Enabled->True,
+           Evaluator->Automatic,
+           Method->"Queued"], 
+          ButtonBox[
+           PaneSelectorBox[{False->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeChangeLimit"], 
+                StandardForm],
+               ImageSizeCache->{115., {1., 13.}}],
+              StripOnInput->False,
+              DynamicUpdating->True], "SuggestionsBarControl",
+             StripOnInput->False], True->
+            StyleBox[
+             StyleBox[
+              DynamicBox[ToBoxes[
+                FEPrivate`FrontEndResource["FEStrings", "sizeChangeLimit"], 
+                StandardForm]],
+              StripOnInput->False,
+              DynamicUpdating->True], "SuggestionsBarControlActive",
+             StripOnInput->False]}, Dynamic[
+             CurrentValue["MouseOver"]],
+            Alignment->Center,
+            FrameMargins->0,
+            ImageSize->{Automatic, 25}],
+           Appearance->None,
+           ButtonFunction:>FrontEndExecute[{
+              FrontEnd`SetOptions[
+              FrontEnd`$FrontEnd, 
+               FrontEnd`PreferencesSettings -> {"Page" -> "Evaluation"}], 
+              FrontEnd`FrontEndToken["PreferencesDialog"]}],
+           Evaluator->None,
+           Method->"Preemptive"]}
+        },
+        AutoDelete->False,
+        FrameStyle->GrayLevel[0.85],
+        GridBoxDividers->{"Columns" -> {False, {True}}},
+        GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+        GridBoxSpacings->{"Columns" -> {{2}}}]}
+     },
+     DefaultBaseStyle->"Column",
+     GridBoxAlignment->{
+      "Columns" -> {{Left}}, "ColumnsIndexed" -> {}, "Rows" -> {{Baseline}}, 
+       "RowsIndexed" -> {}},
+     GridBoxDividers->{
+      "Columns" -> {{False}}, "ColumnsIndexed" -> {}, "Rows" -> {{False}}, 
+       "RowsIndexed" -> {}},
+     GridBoxItemSize->{
+      "Columns" -> {{Automatic}}, "ColumnsIndexed" -> {}, "Rows" -> {{1.}}, 
+       "RowsIndexed" -> {}},
+     GridBoxSpacings->{"Columns" -> {
+         Offset[0.27999999999999997`], {
+          Offset[0.5599999999999999]}, 
+         Offset[0.27999999999999997`]}, "ColumnsIndexed" -> {}, "Rows" -> {
+         Offset[0.2], 
+         Offset[1.2], {
+          Offset[0.4]}, 
+         Offset[0.2]}, "RowsIndexed" -> {}}],
+    Background->RGBColor[0.9657, 0.9753, 0.9802],
+    FrameMargins->{{12, 12}, {0, 15}},
+    FrameStyle->GrayLevel[0.85],
+    RoundingRadius->5,
+    StripOnInput->False],
+   Deploy,
+   DefaultBaseStyle->"Deploy"],
+  Out[369]]], "Output",
+ CellChangeTimes->{{3.9692029298396325`*^9, 3.9692029527742443`*^9}, 
+   3.9692031335271697`*^9, 3.96920320106785*^9, {3.969203287624236*^9, 
+   3.969203297822354*^9}, {3.969203430905549*^9, 3.969203444462158*^9}, {
+   3.969203520025505*^9, 3.9692035360412955`*^9}, {3.9692036093732023`*^9, 
+   3.969203619895151*^9}, 3.9692036647037497`*^9, 3.969203792647115*^9, 
+   3.9692039017207375`*^9, 3.969203967875292*^9, 3.969204045047117*^9, 
+   3.969204153190948*^9, 3.969204221786417*^9, 3.969204278058525*^9, 
+   3.9692044397377453`*^9, {3.9692046659838734`*^9, 3.969204749064226*^9}, {
+   3.9692047847829056`*^9, 3.9692048153314867`*^9}, {3.9692048901626277`*^9, 
+   3.969205042109066*^9}, {3.969205074237709*^9, 3.9692050837847023`*^9}, 
+   3.9692051562955995`*^9, {3.9692052206697626`*^9, 3.9692052362916765`*^9}, 
+   3.969205344052582*^9, 3.9692056569974527`*^9, {3.9692058843289003`*^9, 
+   3.9692058972238793`*^9}, {3.9692061118346543`*^9, 3.969206123616297*^9}, {
+   3.969206323627658*^9, 3.9692063702876744`*^9}, {3.9692065514121656`*^9, 
+   3.9692065939253225`*^9}, 3.9692066271872025`*^9, 3.969206763091758*^9, 
+   3.969207021468217*^9, {3.969207053206689*^9, 3.9692071265560403`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Blend", "[", 
+   RowBox[{"col0", ",", "#1"}], "]"}], "&"}]], "Output",
+ CellChangeTimes->{{3.9692029298396325`*^9, 3.9692029527742443`*^9}, 
+   3.9692031335271697`*^9, 3.96920320106785*^9, {3.969203287624236*^9, 
+   3.969203297822354*^9}, {3.969203430905549*^9, 3.969203444462158*^9}, {
+   3.969203520025505*^9, 3.9692035360412955`*^9}, {3.9692036093732023`*^9, 
+   3.969203619895151*^9}, 3.9692036647037497`*^9, 3.969203792647115*^9, 
+   3.9692039017207375`*^9, 3.969203967875292*^9, 3.969204045047117*^9, 
+   3.969204153190948*^9, 3.969204221786417*^9, 3.969204278058525*^9, 
+   3.9692044397377453`*^9, {3.9692046659838734`*^9, 3.969204749064226*^9}, {
+   3.9692047847829056`*^9, 3.9692048153314867`*^9}, {3.9692048901626277`*^9, 
+   3.969205042109066*^9}, {3.969205074237709*^9, 3.9692050837847023`*^9}, 
+   3.9692051562955995`*^9, {3.9692052206697626`*^9, 3.9692052362916765`*^9}, 
+   3.969205344052582*^9, 3.9692056569974527`*^9, {3.9692058843289003`*^9, 
+   3.9692058972238793`*^9}, {3.9692061118346543`*^9, 3.969206123616297*^9}, {
+   3.969206323627658*^9, 3.9692063702876744`*^9}, {3.9692065514121656`*^9, 
+   3.9692065939253225`*^9}, 3.9692066271872025`*^9, 3.969206763091758*^9, 
+   3.969207021468217*^9, {3.969207053206689*^9, 3.9692071265560403`*^9}}],
+
+Cell[BoxData[
+ TemplateBox[{GraphicsBox[
+    GraphicsComplexBox[CompressedData["
+1:eJxd1z9KXVEUhfFLKssUKSwVUlikCCJBRPTmr9qmEzbb7QPrTCHT0JnYOZyU
+bwh5JqwP1jpwuXxnFb/6HG5+/Xx4syzLn933+n96fD3Pl8u/c7t6V3R7r3ex
+j/fv+9g33i+b9f/9ssr3ruj23vm+j/fO9z08/Lfhqyu6vfG1jze+9vDw98NX
+V3R742sfb3zt4eEfhK+u6PbG1z7e+NrDw38fvrqi2xtf+3jjaw8P/yh8dUW3
+N7728cbXHh7+h/DVFd3e+NrHG197ePgfw1dXdHvjax9vfO3h4R+Hr67o9sbX
+Pt742sPDPwlfXdHtja99vPG1h4f/KXx1Rbc3vvbxxtceHv5p+OqKbm987eON
+rz08/LPw1RXd3vjaxxtfe3j45+GrK7q98bWPN7728PAvwldXdHvjax9vfO3h
+4a/hqyu6vfG1jze+9vDwP4evruj2xtc+3vjaw8P/Er66otsbX/t442sPD/9r
++OqKbm987eONrz08/G/hqyu6vfG1jze+9vDwv4evruj2xtc+3vjaw8P/Eb66
+otsbX/t442sPD/8qfHVFtze+9vHG1x4e/nX46opub3zt442vPTz8m/DVFd3e
++NrHG197ePhb3j/eFd3e+FveP9b4W94/1vh7q/vqim5vfO3jja89PPx34asr
+ur3xtY83vvbwdv5fxZtMGA==
+     "], {{{
+        EdgeForm[], 
+        GrayLevel[0.8], 
+        GraphicsGroupBox[{
+          PolygonBox[CompressedData["
+1:eJwBqQRW+yFib1JiAgAAAIgBAAADAAAA2doK1dQNCtEJ0tEK0goL0tMDA9ME
+1ATT1AUE4eISGiEi2RES1xDY2wvaCtoLDtbVDQ7VDNvc2wwL1g/XENcPDQzc
+4Rka3dwVIiMb3hYXFt7dFRbd4xPiFOPk3hffGN8XIOcf4xQTEuITFRTk3xjg
+Ghkh5eQdHR7lGiIb5h4fHublIikqJBwjIxwb1g4PQkM75h/nNT02KyQjKjEy
+IiEpJR0kHSUeKisjIiojJSYeHx4mJyYuLCQrLS4mJyAfJSQsICcoHyYnKikx
+LSUsJS0mMjMrKjIrNCwzMywrNzAvOkFCKC8wJy4vLygnMjE5LTUuOjsz5yDo
+NS00LSw0MjozNTYuPDQ7OzQzLzY3NTQ8QklKMDc4Ly42OjlBPTU8HRwkMjk6
+OkI7YmFpNz4/NzY+RDxDQzw7Pzg3QkFJPTxEOD9ASlFSUllaRT1ESktDQkpD
+RUY+Pz5GPUU+S0RDP0ZHR0A/RURMQEdI5ucXSklRRU1GR0ZOUlNLSlJLTU5G
+VExTTUxUU0xLR05PT0hHSE9QWmFiUlFZTVVOWltTUlpTVU1UVVZOXFRbW1RT
+T1ZXT05WTERLPT42V1BPUFdYV15fWllhXVVcVV1WYmNbWmJbXV5WV1ZeZFxj
+bGRrY1xbX15mXVxkWF9ganFyX1hXZV1kXWVeamtjYmpjZWZea2RjX2ZnbWx0
+amlxcnl6Z2BfZWRsbWVscnNranJrYmlqZW1mYGdobW5mZ2Zuc2xrZ25vb2hn
+aG9wcnF5eoGCdGxzdW10bXVuVVRcentzcnpzdXZufHR7e3Rzb3Z3fXV8dX12
+cHd4d3BvenmBdXR8gomKgoN7fXyEfX52d3Z+hHyDipGSeoJ7f3h3g3x7eH+A
+d35/goGJhX2EfYV+f36GiouDgoqDhYZ+jISLhYSMi4SDf4aHh4B/gIeIkpma
+iomRhY2GkpOLipKLjYWMjY6GlIyTk4yLh46Ph4aOj4iHjYyUiI+QmqGikpGZ
+lY2UjZWOm5STj5aXlZaOmpuTnJSbkpqTj46Wl5CPmqKbkJeYoqmqmpmhl5ae
+lZScoqObnZWcnZ6WlZ2WpJyjo5ybl56fqrGyn5iXnZykmJ+goqGpoqqjpZ2k
+naWeqqujpaaen56mrKSrn6anp6CfpaSsq6SjoKeoqqmxraWspa2msrm6srOr
+b252qrKrp6aurbWutKyzs6yrp66vr6inray0qK+wusHCsrG5urnBta20wsnK
+srqztbaur662uruzu7Szr7a3t7CvtbS8sLe4vbW8tb22xca+xLzDt7a+wsO7
+usK7w7y7v7i3vbzEwMfIt76/vb62uL/AwsHJvcW+ysvDwsrDv77Gy8TDzMTL
+xb3Ev8bHx8C/vLS7xcTMzcXMra6m0wsMzc7Gx8bOx87Pz8jHyM/Q0QIB0gMC
+0dIC09IL1NMM2tkS1QYF1NUF1gcG1AwN1dYG1tcH19gI2QoJ1wgH2hITTUVM
+29oT5Bwd3g8O3N0N3NsU3BQV3d4O3t8P3+AQxc3G3xAP3Q4N4RIR4uEa4+Ib
+4xsc5OMc5RYV5hcW5OUV4hob5eYW5xgX2xMU5+gY3akbdw==
+           "]]}]}, {}, {}, {}, {}}}, VertexColors -> CompressedData["
+1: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
+iH9A6D2UIOF/ANK18bI=
+      "]], {
+    DisplayFunction -> Identity, AspectRatio -> 1, DisplayFunction :> 
+     Identity, Frame -> True, FrameLabel -> {{
+        FormBox[
+         TemplateBox[{
+           StyleBox[
+           "\"\\!\\(\\*SubscriptBox[\\(L\\), \\(c\\)]\\)\"", FontSlant -> 
+            Italic, StripOnInput -> False], 
+           StyleBox["\" (nm)\"", FontSlant -> Plain, StripOnInput -> False]}, 
+          "RowDefault"], TraditionalForm], None}, {
+        FormBox[
+         TemplateBox[{
+           StyleBox["\"N\"", FontSlant -> Italic, StripOnInput -> False], 
+           StyleBox[
+           "\" (\[Times]\\!\\(\\*SuperscriptBox[\\(10\\), \\(4\\)]\\))\"", 
+            FontSlant -> Plain, StripOnInput -> False]}, "RowDefault"], 
+         TraditionalForm], None}}, FrameStyle -> Directive[
+       GrayLevel[0], 18], FrameTicks -> {{{{100, 
+          FormBox["100", TraditionalForm]}, {110, 
+          FormBox["110", TraditionalForm]}, {120, 
+          FormBox["120", TraditionalForm]}, {130, 
+          FormBox["130", TraditionalForm]}, {140, 
+          FormBox["140", TraditionalForm]}, {150, 
+          FormBox["150", TraditionalForm]}}, None}, {{{5, 
+          FormBox["5", TraditionalForm]}, {20, 
+          FormBox["20", TraditionalForm]}, {35, 
+          FormBox["35", TraditionalForm]}, {50, 
+          FormBox["50", TraditionalForm]}}, None}}, GridLinesStyle -> 
+     Directive[
+       GrayLevel[0.5, 0.4]], 
+     Method -> {
+      "DefaultBoundaryStyle" -> Automatic, "DefaultColorFunction" -> 
+       "M10DefaultDensityGradient"}, PlotRange -> {{5, 50}, {100, 150}}, 
+     PlotRangeClipping -> True, PlotRangePadding -> {Automatic, Automatic}, 
+     Ticks -> {Automatic, Automatic}}],FormBox[
+    FormBox[
+     TemplateBox[{
+       FormBox[
+        StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               StyleBox[
+                StyleBox[
+                "\"IQE (%)\"", FontSlant -> Plain, StripOnInput -> False], {
+                 GrayLevel[0], FontSize -> 18, FontFamily -> "Arial"}, 
+                Background -> Automatic, StripOnInput -> False]}, {
+               GraphicsBox[{{}, {}, 
+                 RasterBox[CompressedData["
+1:eJxFlwk0VesbxklIROmSus2DNEkaaNCTNErdZqJSiJJmlUqGIkMlob8mSWWs
+JDSJMs/jMXMMx5mnfSqlQvz33tet31pnLedbxz7n+97vfZ/nmWR3bOsBBTk5
+uSLyJU++qL81aZIRGkLBQFUlRTsCeaeN9S1T8DhrjaHPsmok9KQwLM1YUHjf
+uNf8fipSP3VXneZV47JueE3rKxYu3DDxdWS9Qu6EFyecgmuwe8v5ugN6Hei0
+j3p6SfcNajbZj9i1pBYL3fc0SO52wMVYkfHg8FtwLo56ac6phXrsiqZTw9jg
+qB36kZb0Dt+elWxeFlQHftUUZrcnG7tZpePrv6VBken5aY5xPTJ7lVq9v7BR
+88pgdeeSdGipLgie0FGP29NFbUMOcPCDvZBQC8nAGDuzDwyvBuT/mGUbkseB
+ZttTt9WaH6G02CWSodiIX70UHGhLg+WxPhOfNW55MQIbsVC+/K7TAi4ei0rW
+2KhkgcnL2M/QaIKLYqQx4zAXBgKla2eLslCYwVvJCGvCE5Xjdcsec5HBNa0K
+DchGapjGVMboZjQPM3WNbeLCnO2unbQ+B5GHqY03499z56G+/Y1NqUouAlfu
+55Fbhbk2+4X7eh4cWr88FBTl4szowIKqOCa8x6Ru5HvxkO/vEasQmodS8ldt
+MWyB29/XiqoTeOjV+KDI35+Pa3ZKZ1M/tGD+lrqskaU8zAv/ZV9sUAALj5ec
+URtaQVyZmLZNyoPjeJPs5/0FUL27e+uF+lbEpzsnh6rzcS/afeLN8kKUvFLO
+bLVvg/2X1ITquXxUzU73cI0oQmBV8pyVn9owXq//0cgtfCil9jAtXYoR3ZVY
+tnV5Oxr3rL+37SQfS2lK4OtD0Y6wUAo+TmSfvzN+aCkOaFovfV3cjn+KWq5W
+p/Ih2hUe5Ta2DKsezv3CH85CE2LUTjXy4XxT6o6F5Ziqrxg/2pKF/vB5JQ59
+fPALzayUNlVgcHqT7YYIFqZ8Sg/YOUWA+XJldxznV4KzPkn7IpuFdTQCdP7t
+plz8sRI59b5liTM6cORhtdKSIwKkGE05PceiCo8P2Pi0H+tAyI+9ebNCBDi1
+rbwjuKEKlzsNlmq+7sCbzaLL494IYHjs3OavDgzYeyt9MevtADPu9EoNpgDy
+9xaUO8lXg3xDrrAhTyOEqlPX28T6akyOeGkb68+G7q5rH79ME0Jr/tvH357X
+YNAsP+3GcjY2vBzlwTEXYnz/uaBlPrXoeLu7bKgWB8dVHi+rOyaEXsnSc5et
+65BNtaMNB7f26/cUhAlhSNe3Ho9qlJcejeIg7R2FEEvsP24aodwAb7uWz5F8
+DlpHrHZ72irEqrnei61aGrD/U3Jc1RwuFJwrF0UoiLCxZ+XUyJRGmHr42yq4
+cqGXbfMtSE8E59iX/rMjmmAV6dWj8YELn+cqd2y2iHCnpG/egdvNUDvZsDxa
+lQcP81GcpIsiFMo2NEeEMpG5yuDSkl08nOVPnauUIMLXkXd86oJa4DrKP68i
+hofjPobnbepEmGLMm6MR2Ao9qm2/8nBo0oq8pEFibN09v36tbxuY6UYW3aZ8
+2H3YOFxprhgraNoRfIOCj902FGJYMXhhzIx2rLLjM6a28LHjx8GYJD8xjjlc
+F7otZeHHAminzRRg060znxVTxTg75mohI54Fx1LDO/0HBDj66n8jdGvEcJeT
+mHT91YGISgUj5wgBPhZGmqV+FsOLZ5Ey2qsDtTUUAgynCy+Bb+lzPRNxB9Qa
+o09CTYh9spexlbMlCEhWf7BvJxtmLWeGJ5gJ8XIQNTglCLp9bKRPFhsXWGsT
+/7ogxCDtXFWpkwQhHpX+sbM5SObqWHgmC7F1RpnJBV8Jwh3m9RWHcyD8F1C3
+QeWxBE7bove4y3MxiUjz2z5JBJtHl/s0syTQZ6z0CtzPhdWXq9M+Womg3VDW
+tbVDgm+b2x/dzuIiuGt3zoxgEaqG6chCFKR4X3ExL2YSD4Xdc/aHFYhw1Yw6
+QCkubfpbkOrNQ38fhQhrzj1r01wjxbqyt0NzWDwYKVTeP7RIDPkXXfVbnaTQ
+sNg5p4qs01HlqCU1R8RI56yoDPGXoq6485+2KD5iVKmL8t+5S3Fv/c2TUnkB
+mBpmZ+KZYhhurs3ULJHCRu9bVpCNAGo0kgF9kOLcuKCS2mcCzHMIL/5lIMF1
+5bHFIzqlCNecXju2T4Cd6ZMDZDskWHhzIrtBnsBranz9I8SFvxLXss5L0DJm
+Wm/kcAI1vVaChIdCPHRZrFQdKcGVJzO0nCYQ+PKZQoi8XAryHGkIDOcH9hib
+iSAau/nya6EEdW8M135bRkCfOUXRK0wE9dPNpnHqUniaGu1L30DAoipdvYAr
+wvwyR7m786WYTvctgcyaS8VPdcWYOFM+WmubFNTtvuFIwK4nTL9wvxjHTYbW
+Pz4uxYnlqg1PThAYPDk2hHNfjKzNI1UMg6RIii6fmeZO4Mm6d11yDWJoOoxd
+mvlUClLkLlb4EVhzrMR63EgJ7M9OO7KpSIrZrjsqOSEEBLdaPizeJEFKoH4k
+kyfF4WadKd0RBALSZZN3Bkgw+IFRlfNgAvErmac14gnMYsv7nST3v+PlCoWf
+k8j/j48snJpKQO6OYemBfgnU2Fe+LwCBTu9V5IghYBRBTRAp/F8Oi7DdQeCe
+6vptM8sJHI2iBpIU5CGtDDxMYNWtjS6fmQRioin+u18EJOO3+r4VE2iJP2M2
+vEWKvrGPrreFEwiL2/nAs5uAFlW+vwhcEOvNH5pIYJmhzZs1KjJYJOt4csnz
+/v7uRcOCXALc97aV5JUGWSSyUgRc/Rd52DYRuL7aQVijK0MaDYFPOzOmBH4i
+sLDi4KD7C2Xgeugkb+ASmLE10USui8AeUg0dZ8jwY+bem7nfCZjRskxgi4re
+89siAlSVTIbKsPv4eMe12QRW04UlMO6y8J/XY2U47bmz2zmOwJKz3la9LgTm
+0sgQREP8vlemza7qcaYyxEXkT052JTCZ26SwTybFdr806cTtMmQ963tdS96b
+Uff9Gm8mSeFIC5sMTe8Xbfi5goDqtgUvck6QfdG2+pnmORm+Fh9tGzudQL8K
+y+eboRRXtk2UvrsiAzWlS/qkkPwL8tLYqLgpw72T2n655VI8GpgnCvR9k8E4
+peB0xgMprCiZ2iWBaYAz92esDDWdbg6vyXqqD8w9L9KFaaTIcGLBzG0vlkuR
+O4tSTjE+WH4OnPpBhmEDfXH+AoUYvz6ktiwukiHh1TWDqFYJDEgVD58nxlJd
+N4N/amRY22Uy4W6iBLwxm7xT+SKcu770skMbWZ9FsmGhHhI8cDYaXBUhQnsb
+BfkcO0qAJWjvjBIWr/6zrrLs2KPaIRIQ76gTEP5ed9Las/xdmRi9noczTof9
+Wc8nzJvuh4gxdM1mslX/rE8tND7jZSnGKDVqogh+r1+O0iVbT4xpjNE9pwP/
+rJOXlLypZN/f7nMomfdnfcX2QeazYkQw3csun0j6mXiLjO7BTBns7ShEYP26
+dDTTjQ/5nLcskzIZlGhEeJC0N8ZvEB9Wi1MLz5DnmRBPIYS1/ZLWTdd4SHpB
+IcNGGiFGaVPwoKz79H+ChzJ8/kQhQE3h540tkVzY3o+5OClEhjAaAW5eKPN9
+MoOL15qPHKwvk3WnIfVRPz7jcAoH6gERG0JdZWim4WModa1MODjQf5scBDJ4
+0vBRELpvTnc+GxI5Sghk6AwfQp4kH7oGyk//3sXGcUO9Lc+XyXDYS/+MJYOH
+qy78nvjP/+UCGdgHt8fsvcjDp7gCC+PADpy5NUbJargM1nR+4GEHN5bskA50
+51NfRICx+KHSkWou0ib5E9vfs3Dxh9r7QRwC5pPzF7l6cDFx70Gwt7EgP/OK
+VkMZgeyhEscL5D59764LPiFph69N/7Hnbwgs7RwRfqmGA0mdHquf9KdDrrsV
+X4oikNJsVBDgycEWauyOa8e51lVPR7gR+IuGg+tUW1xr+z3vo2ldY8M9ePkV
+p47W33qyiNZHNlz2U0mq9bdeFdA62wEbw7o1PqQfCnNW90zPlw7odQfM6UZk
+4m6Z3AKnu1KIaNlngRRVUlmZiDLoFIwg+/Bf/8DCjOh3Ti+CmxEXyo1IN5UO
++BAWdM4oktGkCbQ8a0lBhhLSkbSjfttB7b2ku369q1hZk9Qz2r4YtuN44tsb
+8580Ip1GAtpe3WjDEBWKRuTQuY70OzllpAS14qH9rkutRxpAHhrZEBK4f1dN
+k2e3wPhDPJkU61HFDW1ON5Lg1CzzijS1FlTqdLsGGNWjYd2VYCdVCQ7Z+nNO
+LWLi0ClzYu/9OtCxrE2MfaH5P2fvawYdv+TrwFM/3J2eLIZlwWANXkAT7uiJ
+21Uca3GJvzF1jLcYSeupYNWImPVp3+UbawZylhgM40hFF0YDgt6MJK19zUDu
+E+PrdJugrK/1oGWypRrNTRSkTxpFUT/w/dV4XKdicvyxCMakS3BZXId18hOj
+gzsYcKEfLII16Y6zbWoxbyAPLCLd/70FIlzimJNOvgZjWxg9lvwq9BX9z97g
+lxBPqLjxsBqKG2bHvj9UhYI8CiHysykYIN76bp0gqYRu9ZjeM1eFELz02KDD
+rcKF9jXPR56vhM+zIbetNwuhQtkr5SqokS5huWol2L5d85drCTGLNnaVWEJt
+27gCpraciklNAtylxtHtcuwmdz3dphxUelWMFKCVSVEKj4sUZegbkakstBdg
+8vvthN+kkgF/VIrd4uePS/UEcLxT2m/oWAQ6FmSX4H3uPSRJ+Ug4u2pEa0IB
+6G1zinFxO2W8+fj6jSIPJmU3fBOHFsOWho9LdB7MhdUuiiKYOufv0CFz5/CR
+FDk4xZ08Z3BcIehUls7DgyiKLNw4QU2YAgym/QQPsw0oMpHw61XNrtUF4FE2
+bQwPrvR+MpAX4Bk3OCwfhbfs5vYWkr73LkUa2rXWu7/oyEPCw6Jpr85y8ewN
+DXqiNDdbz8vDtacGY4/qclFI+/xUaNNGLxehimYbpxZycJehuNglMhldOcF7
+Zn7PQRoVP3dwcGrE01WtZ1/i2cjzZMVywCJTvDabzHWbKZJgZ0+RgyG+d9be
+OM7GuvHiNz5bEqGTYsHzHJ0DA+vXq4f0kXPuHuVMnqFi0KJD9yuyYT232sz7
+agfSRlMJJB5+5C1565sN78GfTLt1OuBC2WGHWJg8GnKsdmk24hrVVpyKYWGc
+FkU0Omlfm4WKxBnLJfNZqAixnf0z7xESaAOSBUtnnX2m6e1wpQ3yQ0TkTkw6
+eTALCd3JVTtXtuOqgmzFz1ER6IlQJx1+Frq17l1pCG6DvkWcUbfsNqzP9vIX
+f8lE5KLKQwoRragKo4Mp3tJ5OROrLBU36se3DDw/GNozGybIu2dCdHaJwa5X
+zIHn+MNVIf89Z0UmbtD5qHng816oZqZYFipmYuG7J12JZU0D68dh52LGt7z1
+EU2NNJAbYALNR/wfUdfCfw==
+                  "], {{
+                    Rational[-15, 2], 
+                    Rational[-225, 2]}, {
+                    Rational[15, 2], 
+                    Rational[225, 2]}}], {Antialiasing -> False, 
+                  AbsoluteThickness[0.1], 
+                  Directive[
+                   Opacity[0.3], 
+                   GrayLevel[0]], 
+                  LineBox[
+                   NCache[{{
+                    Rational[15, 2], 
+                    Rational[-225, 2]}, {
+                    Rational[-15, 2], 
+                    Rational[-225, 2]}, {
+                    Rational[-15, 2], 
+                    Rational[225, 2]}, {
+                    Rational[15, 2], 
+                    Rational[225, 2]}, {
+                    Rational[15, 2], 
+                    Rational[-225, 2]}}, {{
+                    7.5, -112.5}, {-7.5, -112.5}, {-7.5, 112.5}, {7.5, 
+                    112.5}, {7.5, -112.5}}]]}, {
+                  CapForm[None], {}}, {Antialiasing -> False, 
+                  StyleBox[
+                   
+                   LineBox[{{7.499999999999998, -112.49999999999997`}, {
+                    7.499999999999998, 112.49999999999997`}}], 
+                   Directive[
+                    AbsoluteThickness[0.2], 
+                    Opacity[0.3], 
+                    GrayLevel[0]], StripOnInput -> False], 
+                  StyleBox[
+                   StyleBox[{{
+                    StyleBox[
+                    LineBox[{{{7.499999999999998, -98.19364161849708}, 
+                    
+                    Offset[{4., 0}, {
+                    7.499999999999998, -98.19364161849708}]}, {{
+                    7.499999999999998, -65.67919075144506}, 
+                    
+                    Offset[{4., 0}, {
+                    7.499999999999998, -65.67919075144506}]}, {{
+                    7.499999999999998, -33.16473988439306}, 
+                    
+                    Offset[{4., 0}, {
+                    7.499999999999998, -33.16473988439306}]}, {{
+                    7.499999999999998, -0.6502890173410403}, 
+                    
+                    Offset[{4., 0}, {
+                    7.499999999999998, -0.6502890173410403}]}, {{
+                    7.499999999999998, 31.864161849710975`}, 
+                    
+                    Offset[{4., 0}, {7.499999999999998, 
+                    31.864161849710975`}]}, {{7.499999999999998, 
+                    64.37861271676299}, 
+                    
+                    Offset[{4., 0}, {7.499999999999998, 
+                    64.37861271676299}]}, {{7.499999999999998, 
+                    96.893063583815}, 
+                    Offset[{4., 0}, {7.499999999999998, 96.893063583815}]}}], 
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    GrayLevel[0.4]], StripOnInput -> False], 
+                    StyleBox[
+                    LineBox[{{{7.499999999999998, -111.1994219653179}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -111.1994219653179}]}, {{
+                    7.499999999999998, -104.69653179190749`}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -104.69653179190749`}]}, {{
+                    7.499999999999998, -91.69075144508668}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -91.69075144508668}]}, {{
+                    7.499999999999998, -85.18786127167628}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -85.18786127167628}]}, {{
+                    7.499999999999998, -78.68497109826588}, 
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -78.68497109826588}]}, {{
+                    7.499999999999998, -72.18208092485547}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -72.18208092485547}]}, {{
+                    7.499999999999998, -59.17630057803467}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -59.17630057803467}]}, {{
+                    7.499999999999998, -52.67341040462426}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -52.67341040462426}]}, {{
+                    7.499999999999998, -46.170520231213864`}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -46.170520231213864`}]}, {{
+                    7.499999999999998, -39.66763005780346}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -39.66763005780346}]}, {{
+                    7.499999999999998, -26.66184971098265}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -26.66184971098265}]}, {{
+                    7.499999999999998, -20.158959537572247`}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -20.158959537572247`}]}, {{
+                    7.499999999999998, -13.656069364161846`}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -13.656069364161846`}]}, {{
+                    7.499999999999998, -7.153179190751443}, 
+                    
+                    Offset[{2.5, 0.}, {
+                    7.499999999999998, -7.153179190751443}]}, {{
+                    7.499999999999998, 5.852601156069363}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    5.852601156069363}]}, {{7.499999999999998, 
+                    12.355491329479765`}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    12.355491329479765`}]}, {{7.499999999999998, 
+                    18.85838150289017}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    18.85838150289017}]}, {{7.499999999999998, 
+                    25.36127167630057}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    25.36127167630057}]}, {{7.499999999999998, 
+                    38.367052023121374`}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    38.367052023121374`}]}, {{7.499999999999998, 
+                    44.86994219653178}, 
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    44.86994219653178}]}, {{7.499999999999998, 
+                    51.37283236994218}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    51.37283236994218}]}, {{7.499999999999998, 
+                    57.87572254335259}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    57.87572254335259}]}, {{7.499999999999998, 
+                    70.8815028901734}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    70.8815028901734}]}, {{7.499999999999998, 
+                    77.3843930635838}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    77.3843930635838}]}, {{7.499999999999998, 
+                    83.8872832369942}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    83.8872832369942}]}, {{7.499999999999998, 
+                    90.3901734104046}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    90.3901734104046}]}, {{7.499999999999998, 
+                    103.39595375722541`}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    103.39595375722541`}]}, {{7.499999999999998, 
+                    109.8988439306358}, 
+                    
+                    Offset[{2.5, 0.}, {7.499999999999998, 
+                    109.8988439306358}]}}], 
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    GrayLevel[0.4], 
+                    Opacity[0.3]], StripOnInput -> False]}, 
+                    StyleBox[
+                    StyleBox[{{
+                    StyleBox[{
+                    InsetBox[
+                    FormBox["65", TraditionalForm], 
+                    Offset[{7., 0.}, {7.499999999999998, -98.19364161849708}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["70", TraditionalForm], 
+                    Offset[{7., 0.}, {7.499999999999998, -65.67919075144506}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["75", TraditionalForm], 
+                    Offset[{7., 0.}, {7.499999999999998, -33.16473988439306}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["80", TraditionalForm], 
+                    
+                    Offset[{7., 0.}, {
+                    7.499999999999998, -0.6502890173410403}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["85", TraditionalForm], 
+                    
+                    Offset[{7., 0.}, {7.499999999999998, 
+                    31.864161849710975`}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["90", TraditionalForm], 
+                    Offset[{7., 0.}, {7.499999999999998, 64.37861271676299}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}], 
+                    InsetBox[
+                    FormBox["95", TraditionalForm], 
+                    Offset[{7., 0.}, {7.499999999999998, 96.893063583815}], 
+                    ImageScaled[{0, 0.5}], Automatic, {1, 0}]}, 
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    GrayLevel[0.4]], {
+                    Directive[
+                    Opacity[1], 
+                    GrayLevel[0], FontSize -> 18], 
+                    Directive[
+                    Opacity[1], 
+                    GrayLevel[0], FontSize -> 18]}, StripOnInput -> False], 
+                    
+                    StyleBox[{{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, \
+{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}}, 
+                    Directive[
+                    AbsoluteThickness[0.2], 
+                    GrayLevel[0.4], 
+                    Opacity[0.3]], {
+                    Directive[
+                    Opacity[1], 
+                    GrayLevel[0], FontSize -> 18], 
+                    Directive[
+                    Opacity[1], 
+                    GrayLevel[0], FontSize -> 18]}, StripOnInput -> 
+                    False]}, {}}, {
+                    Directive[
+                    Opacity[1], 
+                    GrayLevel[0], FontSize -> 18], 
+                    Directive[
+                    Opacity[1], 
+                    GrayLevel[0], FontSize -> 18]}, StripOnInput -> False], 
+                    "GraphicsLabel", StripOnInput -> False]}, "GraphicsTicks",
+                     StripOnInput -> False], 
+                   Directive[
+                    AbsoluteThickness[0.2], 
+                    Opacity[0.3], 
+                    GrayLevel[0]], StripOnInput -> False]}}, PlotRangePadding -> 
+                Scaled[0.02], PlotRange -> All, Frame -> True, 
+                FrameTicks -> {{False, False}, {True, False}}, FrameStyle -> 
+                Opacity[0], FrameTicksStyle -> Opacity[0], 
+                ImageSize -> {Automatic, 225}, BaseStyle -> {}]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Center}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Grid"], 
+           Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+          GrayLevel[0], FontSize -> 18, FontFamily -> "Arial"}, Background -> 
+         Automatic, StripOnInput -> False], TraditionalForm]}, "BarLegend", 
+      DisplayFunction -> (#& ), 
+      InterpretationFunction :> (RowBox[{"BarLegend", "[", 
+         RowBox[{
+           RowBox[{"{", 
+             RowBox[{
+               RowBox[{
+                 RowBox[{"Blend", "[", 
+                   RowBox[{"col0", ",", "#1"}], "]"}], "&"}], ",", 
+               RowBox[{"{", 
+                 RowBox[{"62.7774`", ",", "97.4056`"}], "}"}]}], "}"}], ",", 
+           RowBox[{"LabelStyle", "\[Rule]", 
+             RowBox[{"{", 
+               RowBox[{
+                 InterpretationBox[
+                  ButtonBox[
+                   TooltipBox[
+                    GraphicsBox[{{
+                    GrayLevel[0], 
+                    RectangleBox[{0, 0}]}, {
+                    GrayLevel[0], 
+                    RectangleBox[{1, -1}]}, {
+                    GrayLevel[0], 
+                    RectangleBox[{0, -1}, {2, 1}]}}, AspectRatio -> 1, Frame -> 
+                    True, FrameStyle -> GrayLevel[0.], FrameTicks -> None, 
+                    PlotRangePadding -> None, ImageSize -> 
+                    Dynamic[{
+                    Automatic, 1.35 CurrentValue["FontCapHeight"]/
+                    AbsoluteCurrentValue[Magnification]}]], "GrayLevel[0]"], 
+                   Appearance -> None, BaseStyle -> {}, BaselinePosition -> 
+                   Baseline, DefaultBaseStyle -> {}, ButtonFunction :> 
+                   With[{Typeset`box$ = EvaluationBox[]}, 
+                    If[
+                    Not[
+                    AbsoluteCurrentValue["Deployed"]], 
+                    SelectionMove[Typeset`box$, All, Expression]; 
+                    FrontEnd`Private`$ColorSelectorInitialAlpha = 1; 
+                    FrontEnd`Private`$ColorSelectorInitialColor = 
+                    GrayLevel[0]; 
+                    FrontEnd`Private`$ColorSelectorUseMakeBoxes = True; 
+                    MathLink`CallFrontEnd[
+                    FrontEnd`AttachCell[Typeset`box$, 
+                    FrontEndResource["GrayLevelColorValueSelector"], {
+                    0, {Left, Bottom}}, {Left, Top}, 
+                    "ClosingActions" -> {
+                    "SelectionDeparture", "ParentChanged", 
+                    "EvaluatorQuit"}]]]], BaseStyle -> Inherited, Evaluator -> 
+                   Automatic, Method -> "Preemptive"], 
+                  GrayLevel[0], Editable -> False, Selectable -> False], ",", 
+                 "18"}], "}"}]}], ",", 
+           RowBox[{"LegendLabel", "\[Rule]", 
+             StyleBox[
+             "\"IQE (%)\"", FontSlant -> Plain, StripOnInput -> False]}], ",", 
+           RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}], ",", 
+           RowBox[{"Charting`TickSide", "\[Rule]", "Right"}], ",", 
+           RowBox[{"ColorFunctionScaling", "\[Rule]", "True"}]}], "]"}]& )], 
+     TraditionalForm], TraditionalForm]},
+  "Legended",
+  DisplayFunction->(GridBox[{{
+      TagBox[
+       ItemBox[
+        PaneBox[
+         TagBox[#, "SkipImageSizeLevel"], Alignment -> {Center, Baseline}, 
+         BaselinePosition -> Baseline], DefaultBaseStyle -> "Labeled"], 
+       "SkipImageSizeLevel"], 
+      ItemBox[#2, DefaultBaseStyle -> "LabeledLabel"]}}, 
+    GridBoxAlignment -> {"Columns" -> {{Center}}, "Rows" -> {{Center}}}, 
+    AutoDelete -> False, GridBoxItemSize -> Automatic, 
+    BaselinePosition -> {1, 1}]& ),
+  Editable->True,
+  InterpretationFunction->(RowBox[{"Legended", "[", 
+     RowBox[{#, ",", 
+       RowBox[{"Placed", "[", 
+         RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",
+ CellChangeTimes->{{3.9692029298396325`*^9, 3.9692029527742443`*^9}, 
+   3.9692031335271697`*^9, 3.96920320106785*^9, {3.969203287624236*^9, 
+   3.969203297822354*^9}, {3.969203430905549*^9, 3.969203444462158*^9}, {
+   3.969203520025505*^9, 3.9692035360412955`*^9}, {3.9692036093732023`*^9, 
+   3.969203619895151*^9}, 3.9692036647037497`*^9, 3.969203792647115*^9, 
+   3.9692039017207375`*^9, 3.969203967875292*^9, 3.969204045047117*^9, 
+   3.969204153190948*^9, 3.969204221786417*^9, 3.969204278058525*^9, 
+   3.9692044397377453`*^9, {3.9692046659838734`*^9, 3.969204749064226*^9}, {
+   3.9692047847829056`*^9, 3.9692048153314867`*^9}, {3.9692048901626277`*^9, 
+   3.969205042109066*^9}, {3.969205074237709*^9, 3.9692050837847023`*^9}, 
+   3.9692051562955995`*^9, {3.9692052206697626`*^9, 3.9692052362916765`*^9}, 
+   3.969205344052582*^9, 3.9692056569974527`*^9, {3.9692058843289003`*^9, 
+   3.9692058972238793`*^9}, {3.9692061118346543`*^9, 3.969206123616297*^9}, {
+   3.969206323627658*^9, 3.9692063702876744`*^9}, {3.9692065514121656`*^9, 
+   3.9692065939253225`*^9}, 3.9692066271872025`*^9, 3.969206763091758*^9, 
+   3.969207021468217*^9, {3.969207053206689*^9, 3.9692071267119985`*^9}}]
+}, Open  ]]
+},
+WindowSize->{1920, 997},
+WindowMargins->{{-8, Automatic}, {Automatic, -8}},
+Magnification:>1.4 Inherited,
+FrontEndVersion->"11.0 for Microsoft Windows (64-bit) (September 21, 2016)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 18399, 476, 1146, "Input"],
+Cell[18982, 500, 10751, 259, 198, "Output"],
+Cell[29736, 761, 1298, 19, 43, "Output"],
+Cell[31037, 782, 34591, 657, 515, "Output"]
+}, Open  ]]
+}
+]
+*)
+
