@@ -23,7 +23,7 @@ Cell[CellGroupData[{
 Cell[BoxData[{
  RowBox[{
   RowBox[{
-  "filepath", ":=", "\"\<C:\\\\examplefilepath\\\\Fig5_scan.xlsx\>\""}], 
+  "filepath", ":=", "\"\<C:\\\\examplefilepath\\\\Fig4_scan.xlsx\>\""}], 
   ";"}], "\[IndentingNewLine]", 
  RowBox[{
   RowBox[{"data", "=", 
@@ -1466,4 +1466,5 @@ Cell[31037, 782, 34591, 657, 515, "Output"]
 }
 ]
 *)
+
 
